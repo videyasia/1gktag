@@ -1,235 +1,653 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <script>(function(s){s.dataset.zone='11740128',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  <meta name="monetag" content="da0d80a5c ebbd2aa5575234d8507b148">
+    <meta name="monetag" content="da0d80a5c ebbd2aa5575234d8507b148">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video hub</title>
-    <!-- Google Fonts & FontAwesome untuk ikon -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <title>MY VIDEOS - Video Collection</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- =====================================================================
+         [AD SCRIPT PLACEHOLDER - HEAD]
+         Tempelkan kode verifikasi atau skrip Popunder / Social Bar (Adsterra/Monetag) 
+         di dalam tag <head> ini jika diperlukan.
+    ====================================================================== -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#121212',
+                        darkCard: '#1e1e1e',
+                        darkCardHover: '#2a2a2a',
+                        goldPrimary: '#d4af37',
+                        goldLight: '#f3e5ab',
+                        goldDark: '#aa8c2c',
+                        goldText: '#e6ca65',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-        }
         body {
-            background-color: #0b0f19;
-            color: #f8fafc;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
+            background-color: #121212;
+            color: #f3e5ab;
+            -webkit-tap-highlight-color: transparent;
         }
-        .container {
-            width: 100%;
-            max-width: 480px;
-            background: #111827;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
         }
-        .video-preview {
-            position: relative;
-            width: 100%;
-            height: 240px;
-            background: #1f2937;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            text-decoration: none;
-            cursor: pointer;
+        ::-webkit-scrollbar-track {
+            background: #121212;
         }
-        .video-preview img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: blur(4px) brightness(0.6);
-            transform: scale(1.05);
+        ::-webkit-scrollbar-thumb {
+            background: #332d1d;
+            border-radius: 9999px;
         }
-        .play-btn-overlay {
-            position: absolute;
-            width: 75px;
-            height: 75px;
-            background: rgba(225, 29, 72, 0.9);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 28px;
-            box-shadow: 0 0 30px rgba(225, 29, 72, 0.7);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            animation: pulse-ring 2s infinite;
+
+        /* Card hover & active transition */
+        .video-card {
+            transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
         }
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(225, 29, 72, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
-        }
-        .video-preview:hover .play-btn-overlay {
-            transform: scale(1.1);
-            background: rgb(244, 63, 94);
-        }
-        .video-duration {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: rgba(0, 0, 0, 0.75);
-            padding: 4px 8px;
-            font-size: 11px;
-            font-weight: 600;
-            border-radius: 4px;
-            color: #fff;
-        }
-        .content-body {
-            padding: 20px;
-        }
-        .meta-tags {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .tag {
-            background: rgba(225, 29, 72, 0.15);
-            color: #fb7185;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-        h1 {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #ffffff;
-            line-height: 1.4;
-        }
-        .video-stats {
-            font-size: 12px;
-            color: #9ca3af;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            padding-bottom: 12px;
-        }
-        .btn-watch {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-            color: white;
-            font-weight: 700;
-            font-size: 15px;
-            padding: 15px;
-            border-radius: 12px;
-            text-decoration: none;
-            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.3);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-            margin-bottom: 10px;
-        }
-        .btn-watch:hover {
-            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px rgba(225, 29, 72, 0.5);
-        }
-        .btn-blog {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 12px;
-            border-radius: 12px;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.2s ease;
-        }
-        .btn-blog:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-        }
-        .footer-note {
-            text-align: center;
-            font-size: 11px;
-            color: #6b7280;
-            margin-top: 15px;
-        }
-        .footer-note i {
-            color: #34d399;
+        .video-card:active {
+            transform: scale(0.98);
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col items-center selection:bg-amber-900 selection:text-amber-100">
 
-    <div class="container">
-        <!-- Thumbnail Video (Membuka Smartlink di Tab Baru, Video terbuka otomatis di tab ini lewat script) -->
-        <a href="https://uplcm.com/4/11744117" class="video-preview" target="_blank" onclick="playVideoDirectly(event)">
-            <img src="https://i.ibb.co/qYyWsT5J/1792853223120.jpg" alt="Video Thumbnail">
-            <div class="play-btn-overlay">
-                <i class="fa-solid fa-play"></i>
-            </div>
-            <div class="video-duration">
-                <i class="fa-solid fa-circle" style="font-size: 8px; color: #ef4444;"></i> 
-            </div>
+    <!-- Top Dark Header Bar -->
+    <header class="w-full bg-[#181818] border-b border-[#2d2716] py-3.5 px-4 shadow-[0_1px_4px_rgba(0,0,0,0.4)] sticky top-0 z-30 flex justify-center items-center">
+        <a href="#" onclick="resetFilters(event)" class="flex items-center gap-1.5 text-xl sm:text-2xl font-extrabold tracking-wider text-goldPrimary uppercase select-none">
+            <span class="text-xl sm:text-2xl">👑</span>
+            <span class="bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8c2c] bg-clip-text text-transparent">MY VIDEOS</span>
+            <span class="text-xl sm:text-2xl">👑</span>
         </a>
+    </header>
 
-        <!-- Bagian Informasi Video -->
-        <div class="content-body">
-            <div class="meta-tags">
-                <span class="tag"><i class="fa-solid fa-fire"></i> Hot Trend</span>
-                <span class="tag"><i class="fa-solid fa-shield"></i> HD Quality</span>
+    <!-- Main Container (Mobile-First Centered Wrapper) -->
+    <main class="w-full max-w-2xl px-4 pt-5 pb-12 flex-1">
+        
+        <!-- Section Title -->
+        <h1 class="text-[22px] sm:text-2xl font-bold text-goldText tracking-tight mb-4">
+            Video Collection
+        </h1>
+
+        <!-- Pill-Shaped Filter Tabs -->
+        <div class="w-full bg-[#1b1913] border border-[#332b1b] p-1.5 rounded-full flex items-center justify-between mb-4 shadow-inner">
+            <button 
+                id="tab-new" 
+                onclick="setCategory('new')" 
+                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 bg-goldPrimary text-gray-950 shadow-sm">
+                New
+            </button>
+            <button 
+                id="tab-trending" 
+                onclick="setCategory('trending')" 
+                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-[#b39e6d] hover:text-goldLight">
+                Trending
+            </button>
+            <button 
+                id="tab-oldest" 
+                onclick="setCategory('oldest')" 
+                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-[#b39e6d] hover:text-goldLight">
+                Oldest
+            </button>
+        </div>
+
+        <!-- Search Input Box -->
+        <div class="relative w-full mb-5">
+            <input 
+                type="text" 
+                id="searchInput" 
+                oninput="handleSearch()" 
+                placeholder="Search videos..." 
+                class="w-full bg-[#1a1a1a] text-sm sm:text-base text-gray-100 placeholder-gray-500 pl-4 pr-10 py-3 rounded-xl border border-[#332a18] focus:outline-none focus:border-goldPrimary focus:ring-2 focus:ring-goldPrimary/20 shadow-[0_1px_2px_rgba(0,0,0,0.2)] transition-all"
+            >
+            <button 
+                id="clearSearchBtn" 
+                onclick="clearSearch()" 
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200 p-1"
+                aria-label="Clear search">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+
+        <!-- =====================================================================
+             [AD BANNER PLACEHOLDER - TOP]
+             Tempelkan kode banner iklan 320x50 atau Native Banner di bawah ini jika mau.
+        ====================================================================== -->
+
+        <!-- 2-Column Responsive Video Grid -->
+        <div id="videoGrid" class="grid grid-cols-2 gap-3.5 sm:gap-4">
+            <!-- Cards will be dynamically injected here by JavaScript -->
+        </div>
+
+        <!-- Empty State (Shown when search yields no results) -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-14 text-center">
+            <div class="w-14 h-14 rounded-full bg-[#1b1913] border border-[#332b1b] flex items-center justify-center text-goldPrimary text-2xl mb-3">
+                <i class="fa-solid fa-video-slash"></i>
             </div>
+            <p class="text-base font-semibold text-goldLight">Video tidak ditemukan</p>
+            <p class="text-xs text-[#9c895c] mt-1">Coba gunakan kata kunci pencarian yang lain.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2 bg-goldPrimary text-gray-950 text-xs font-semibold rounded-full shadow-sm hover:bg-goldDark transition">
+                Tampilkan Semua Video
+            </button>
+        </div>
 
-            <h1>VID HUB</h1>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-5 text-center text-xs text-[#8c794b] border-t border-[#262115]">
+        <p>&copy; 2026 MY VIDEOS. All rights reserved.</p>
+    </footer>
+
+    <!-- Video Player Modal Popup -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5 transition-opacity">
+        <div class="bg-[#181818] w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-[#3d311c] animate-[fadeIn_0.2s_ease-out]">
             
-            <div class="video-stats">
-                <span><i class="fa-solid fa-eye"></i> 957k Penonton</span>
-                <span><i class="fa-solid fa-thumbs-up"></i> 98% Suka</span>
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-4 py-3 bg-[#1e1c17] border-b border-[#2d2616]">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-goldPrimary animate-pulse"></span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-goldText">Now Playing</span>
+                </div>
+                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-[#2a2416] hover:bg-goldPrimary hover:text-gray-950 text-goldLight flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
             </div>
 
-            <!-- Tombol Utama (Membuka Smartlink di Tab Baru, Video terbuka otomatis di tab ini lewat script) -->
-            <a href="https://uplcm.com/4/11744117" class="btn-watch" target="_blank" onclick="playVideoDirectly(event)">
-                <i class="fa-solid fa-play"></i> TONTON VIDEO SEKARANG
-            </a>
+            <!-- Video Player Frame / Container -->
+            <div class="relative w-full aspect-video bg-black flex items-center justify-center">
+                <!-- HTML5 Video Player (used for direct .mp4 links) -->
+                <video id="modalVideoElement" class="w-full h-full object-contain hidden" controls playsinline></video>
+                
+                <!-- Iframe Embed Player (used for YouTube / Doodstream / Streamtape / Vidhide embeds) -->
+                <iframe id="modalIframeElement" class="w-full h-full hidden" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+            </div>
 
-            <!-- Tombol Menuju Website / Blog Anda -->
-            <a href="https://uplcm.com/4/11744117" class="btn-blog" target="_blank">
-                <i class="fa-solid fa-globe"></i> Kunjungi Website
-            </a>
+            <!-- Modal Video Info & Action -->
+            <div class="p-4 bg-[#181818]">
+                <h2 id="modalVideoTitle" class="text-base sm:text-lg font-bold text-goldLight leading-snug mb-2">
+                    Judul Video
+                </h2>
+                <div class="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-[#2a2416]">
+                    <span class="font-medium text-goldText">My Videos Official</span>
+                    <span id="modalVideoBadge" class="px-2.5 py-0.5 rounded-full bg-[#242017] text-goldPrimary font-semibold capitalize">
+                        New
+                    </span>
+                </div>
 
-            <div class="footer-note">
-                <i class="fa-solid fa-lock"></i> Koneksi aman & terenkripsi.
+                <!-- Optional Direct Smartlink / Download CTA Button inside Modal -->
+                <div class="mt-4">
+                    <a id="modalDirectLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleSmartlinkClick(event)" class="w-full py-2.5 px-4 bg-goldPrimary hover:bg-goldDark text-gray-950 font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Watch Full HD / Download</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
-    <script>
-        function playVideoDirectly(event) {
-            // Biarkan link target="_blank" membuka Smartlink Adsterra secara natural di tab baru
-            // Lalu arahkan halaman ini ke file video MP4 setelah jeda sangat singkat
-            setTimeout(function() {
-                window.location.href = "https://trbnvideo.live/e/qZ6agyNj";
-            }, 300);
-        }
-    </script>
+    <!-- Full-Screen Floating Ad Overlay (Iklan Mengambang Layar Penuh) -->
+    <div id="fullScreenAdOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 transition-all duration-300">
+        <div class="relative w-full max-w-md bg-[#1a1712] border border-goldPrimary/40 rounded-3xl p-6 text-center shadow-2xl flex flex-col items-center">
+            
+            <!-- Tombol Close Iklan (Diubah menjadi Link Smartlink) -->
+            <a id="floatingCloseBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="handleAdClick()" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-white/10 hover:bg-goldPrimary hover:text-gray-950 text-white flex items-center justify-center transition-colors" aria-label="Close Ad">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </a>
 
+            <!-- Ikon / Badge Iklan -->
+            <div class="w-16 h-16 rounded-full bg-goldPrimary/20 text-goldPrimary flex items-center justify-center text-3xl mb-4 animate-bounce">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <span class="px-3 py-1 bg-goldPrimary/20 text-goldPrimary text-xs font-bold rounded-full mb-2 uppercase tracking-widest">Sponsored Offer</span>
+            
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+                Konten HD Terbuka!
+            </h3>
+            
+            <p class="text-xs sm:text-sm text-gray-300 mb-6 leading-relaxed">
+                Tekan tombol di bawah untuk melanjutkan menonton video tanpa batas kecepatan dan kualitas maksimal.
+            </p>
+
+            <!-- Tombol Utama Penghubung Smartlink -->
+            <a id="floatingAdLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleAdClick()" class="w-full py-3.5 px-6 bg-gradient-to-r from-goldPrimary to-goldDark hover:opacity-95 text-gray-950 font-extrabold text-base rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-transform transform active:scale-95">
+                <i class="fa-solid fa-play"></i>
+                <span>LANJUTKAN NONTON / DOWNLOAD</span>
+            </a>
+
+            <p class="text-[11px] text-gray-400 mt-4">
+                Iklan ini mendukung situs agar tetap gratis.
+            </p>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Replacement for alert) -->
+    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#1e1c17] border border-goldPrimary/30 text-goldLight text-xs font-medium px-4 py-2.5 rounded-full shadow-lg items-center gap-2">
+        <i class="fa-solid fa-circle-info text-goldPrimary"></i>
+        <span id="toastMessage">Memuat video...</span>
+    </div>
+
+    <!-- =====================================================================
+         [AD SCRIPT PLACEHOLDER - BODY]
+         Tempelkan kode skrip iklan (Social Bar / Popunder) sebelum penutup </body>
+    ====================================================================== -->
+
+    <script>
+        /**
+         * =====================================================================
+         * KONFIGURASI MONETISASI & SMARTLINK
+         * =====================================================================
+         */
+        const SMARTLINK_URL = "https://www.profitableratecpmnetwork.com/agijdjkf?key=b68403d796344c04660419b144a9cea4";
+
+        // Variabel untuk Timer Iklan Mengambang
+        let adIntervalTimer = null;
+        let initialAdDelayTimer = null;
+
+        /**
+         * =====================================================================
+         * DATABASE KONTEN VIDEO
+         * =====================================================================
+         */
+        const videosData = [
+            {
+                id: 1,
+                title: "Eksklusif Koleksi Terbaru Pilihan Hari Ini",
+                category: "new",
+                dateOrder: 10,
+                views: 18400,
+                thumbnail: "https://i.ibb.co/VcLTdshF/1796040497157.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/BjHqD2h48dySk",
+                isBordered: false
+            },
+            {
+                id: 2,
+                title: "Aksi Seru dan Menarik Tanpa Henti",
+                category: "new",
+                dateOrder: 9,
+                views: 25100,
+                thumbnail: "https://i.ibb.co/67TStfDB/1795597716143.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/cuqRDjxPRl6U1",
+                isBordered: false
+            },
+            {
+                id: 3,
+                title: "Suasana Hangat Ruang Tamu Spesial",
+                category: "trending",
+                dateOrder: 8,
+                views: 48900,
+                thumbnail: "https://i.ibb.co/99wxGY5k/1795597142540.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/88zXmDOVZ3uHz",
+                isBordered: true
+            },
+            {
+                id: 4,
+                title: "Momen Santai Menemani Waktu Luang",
+                category: "trending",
+                dateOrder: 7,
+                views: 36700,
+                thumbnail: "https://i.ibb.co/CsT1LvyM/1795597708357.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/SBWHM4HbT49cg",
+                isBordered: false
+            },
+            {
+                id: 5,
+                title: "Keseruan Berkumpul Bersama Teman",
+                category: "new",
+                dateOrder: 6,
+                views: 21300,
+                thumbnail: "https://i.ibb.co/hh0MSwZ/1795597704165.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/esSTopSBGni2b",
+                isBordered: false
+            },
+            {
+                id: 6,
+                title: "Ekspresi Seru Bikin Ketagihan Nonton",
+                category: "oldest",
+                dateOrder: 5,
+                views: 14200,
+                thumbnail: "https://i.ibb.co/VpJcw9fX/1795578466423.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/gyfyeDR59H21Q",
+                isBordered: false
+            },
+            {
+                id: 7,
+                title: "Aktivitas Menarik Sepanjang Sore",
+                category: "oldest",
+                dateOrder: 4,
+                views: 11900,
+                thumbnail: "https://i.ibb.co/JRGLyHqf/1795583063301.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/Gyy2HCbGvUrcv",
+                isBordered: false
+            },
+            {
+                id: 8,
+                title: "Kumpul Santai Membahas Topik Seru",
+                category: "trending",
+                dateOrder: 3,
+                views: 31200,
+                thumbnail: "https://i.ibb.co/LhSGnCL5/1795527786772.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/NU3umd2AUIjo3",
+                isBordered: false
+            },
+            {
+                id: 9,
+                title: "Vibes Tenang Menikmati Suasana Malam",
+                category: "oldest",
+                dateOrder: 2,
+                views: 9800,
+                thumbnail: "https://i.ibb.co/60tJRMd4/1795578420650.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/zB7PE4NBF6R1i",
+                isBordered: false
+            },
+            {
+                id: 10,
+                title: "Koleksi Klip Paling Dicari Minggu Ini",
+                category: "new",
+                dateOrder: 1,
+                views: 27400,
+                thumbnail: "https://i.ibb.co/VbJr0z3/1795578516396.jpg",
+                videoType: "embed",
+                videoUrl: "https://vidara.to/e/Tlmo0lgH9QaEv",
+                isBordered: false
+            }
+        ];
+
+        // State Aplikasi
+        let currentTab = 'new';
+        let searchQuery = '';
+
+        // Elemen DOM
+        const videoGrid = document.getElementById('videoGrid');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+        // Modal Elements
+        const videoModal = document.getElementById('videoModal');
+        const modalVideoElement = document.getElementById('modalVideoElement');
+        const modalIframeElement = document.getElementById('modalIframeElement');
+        const modalVideoTitle = document.getElementById('modalVideoTitle');
+        const modalVideoBadge = document.getElementById('modalVideoBadge');
+        const modalDirectLink = document.getElementById('modalDirectLink');
+        const fullScreenAdOverlay = document.getElementById('fullScreenAdOverlay');
+        const floatingAdLink = document.getElementById('floatingAdLink');
+        const floatingCloseBtn = document.getElementById('floatingCloseBtn');
+
+        /**
+         * Merender daftar kartu video berdasarkan tab aktif & kata kunci pencarian
+         */
+        function renderVideos() {
+            let filtered = videosData.filter(video => 
+                video.title.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+
+            if (currentTab === 'new') {
+                filtered.sort((a, b) => b.dateOrder - a.dateOrder);
+            } else if (currentTab === 'trending') {
+                filtered.sort((a, b) => b.views - a.views);
+            } else if (currentTab === 'oldest') {
+                filtered.sort((a, b) => a.dateOrder - b.dateOrder);
+            }
+
+            videoGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                videoGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            } else {
+                videoGrid.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+            }
+
+            filtered.forEach(video => {
+                const card = document.createElement('article');
+                const borderStyle = video.isBordered 
+                    ? 'border border-goldPrimary/70' 
+                    : 'border border-[#2d2616]';
+
+                card.className = `video-card bg-[#1a1813] rounded-2xl overflow-hidden shadow-[0_2px_6px_rgba(0,0,0,0.3)] flex flex-col justify-between cursor-pointer ${borderStyle}`;
+                card.onclick = () => openVideoModal(video);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative w-full aspect-[4/3] bg-black overflow-hidden group">
+                            <img 
+                                src="${video.thumbnail}" 
+                                alt="${video.title}" 
+                                loading="lazy"
+                                onerror="this.src='https://placehold.co/600x450/1a1813/d4af37?text=My+Videos'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors"></div>
+                            
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-goldPrimary text-gray-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-200">
+                                    <i class="fa-solid fa-play text-base sm:text-lg ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-3 pt-3 pb-2">
+                            <h2 class="text-[13.5px] sm:text-[15px] font-bold text-goldLight leading-[1.35] line-clamp-3">
+                                ${video.title}
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="px-3 pb-3 pt-1 flex items-center justify-between mt-auto">
+                        <span class="text-[11px] sm:text-xs font-medium text-[#a39063]">
+                            My Videos
+                        </span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-goldPrimary inline-block"></span>
+                    </div>
+                `;
+
+                videoGrid.appendChild(card);
+            });
+        }
+
+        function setCategory(category) {
+            currentTab = category;
+
+            const tabs = ['new', 'trending', 'oldest'];
+            tabs.forEach(tab => {
+                const el = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    el.className = 'filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 bg-goldPrimary text-gray-950 shadow-sm';
+                } else {
+                    el.className = 'filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-[#b39e6d] hover:text-goldLight';
+                }
+            });
+
+            renderVideos();
+        }
+
+        function handleSearch() {
+            searchQuery = searchInput.value.trim();
+            if (searchQuery.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+            renderVideos();
+        }
+
+        function clearSearch() {
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            renderVideos();
+        }
+
+        function resetFilters(event) {
+            if (event) event.preventDefault();
+            clearSearch();
+            setCategory('new');
+        }
+
+        /**
+         * Membuka Modal Pemutar Video & Membuka Smartlink di Setiap Klik Kartu
+         */
+        function openVideoModal(video) {
+            // Membuka Smartlink setiap kali kartu video diklik
+            if (SMARTLINK_URL) {
+                window.open(SMARTLINK_URL, '_blank', 'noopener,noreferrer');
+            }
+
+            modalVideoTitle.textContent = video.title;
+            modalVideoBadge.textContent = currentTab;
+            modalDirectLink.href = SMARTLINK_URL || video.videoUrl;
+            floatingAdLink.href = SMARTLINK_URL;
+            floatingCloseBtn.href = SMARTLINK_URL;
+
+            modalVideoElement.pause();
+            modalVideoElement.src = '';
+            modalVideoElement.classList.add('hidden');
+            
+            modalIframeElement.src = '';
+            modalIframeElement.classList.add('hidden');
+
+            if (video.videoType === 'embed') {
+                modalIframeElement.src = video.videoUrl;
+                modalIframeElement.classList.remove('hidden');
+            } else {
+                modalVideoElement.src = video.videoUrl;
+                modalVideoElement.classList.remove('hidden');
+                modalVideoElement.play().catch(() => {});
+            }
+
+            // Tampilkan modal pemutar video
+            videoModal.classList.remove('hidden');
+            videoModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            // --- SISTEM TIMER IKLAN MENGAMBANG ---
+            clearAdTimers();
+
+            // Video diputar dulu selama 5 detik, baru iklan pertama kali muncul
+            initialAdDelayTimer = setTimeout(() => {
+                showFullScreenAd();
+
+                // Setelah itu, iklan muncul setiap 20 detik sekali secara berkala
+                adIntervalTimer = setInterval(() => {
+                    showFullScreenAd();
+                }, 20000); // 20 detik
+
+            }, 5000); // 5 detik penundaan awal
+        }
+
+        /**
+         * Menutup Modal Pemutar Video dan Menghentikan Timer Iklan
+         */
+        function closeVideoModal() {
+            modalVideoElement.pause();
+            modalVideoElement.src = '';
+            modalIframeElement.src = '';
+
+            videoModal.classList.add('hidden');
+            videoModal.classList.remove('flex');
+            document.body.style.overflow = '';
+
+            clearAdTimers();
+            closeFullScreenAd();
+        }
+
+        /**
+         * Fungsi untuk memunculkan overlay iklan layar penuh
+         */
+        function showFullScreenAd() {
+            fullScreenAdOverlay.classList.remove('hidden');
+            fullScreenAdOverlay.classList.add('flex');
+        }
+
+        /**
+         * Fungsi untuk menutup overlay iklan layar penuh
+         */
+        function closeFullScreenAd() {
+            fullScreenAdOverlay.classList.add('hidden');
+            fullScreenAdOverlay.classList.remove('flex');
+        }
+
+        /**
+         * Membersihkan semua timer aktif
+         */
+        function clearAdTimers() {
+            if (initialAdDelayTimer) {
+                clearTimeout(initialAdDelayTimer);
+                initialAdDelayTimer = null;
+            }
+            if (adIntervalTimer) {
+                clearInterval(adIntervalTimer);
+                adIntervalTimer = null;
+            }
+        }
+
+        function handleSmartlinkClick(event) {
+            if (!SMARTLINK_URL) {
+                showToast("Memutar dalam mode HD...");
+            }
+        }
+
+        function handleAdClick() {
+            // Menutup iklan otomatis saat tombol silang atau tombol lanjut diklik
+            closeFullScreenAd();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2500);
+        }
+
+        videoModal.addEventListener('click', function(e) {
+            if (e.target === videoModal) {
+                closeVideoModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVideos();
+        });
+    </script>
 </body>
 </html>
